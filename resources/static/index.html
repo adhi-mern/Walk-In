@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>WalkIn.IN</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Space Grotesk',sans-serif;}
+:root{
+  --bg:#0d0f1a;--surface:#171925;--card:#1e2235;--border:#2a2e45;
+  --amber:#f59e0b;--teal:#0ea5e9;--green:#22c55e;--red:#ef4444;--purple:#a855f7;--orange:#fb923c;
+  --text:#f0f2f8;--sec:#8892b0;--dim:#4a5580;
+}
+body{background:var(--bg);color:var(--text);min-height:100vh;}
+.hidden{display:none!important;}
+button{cursor:pointer;font-family:inherit;}
+input{font-family:inherit;}
+
+/* ── LANDING ──────────────────────────────────────────────────── */
+#v-landing{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;background:var(--bg);}
+.brand-icon{width:72px;height:72px;border-radius:20px;background:rgba(245,158,11,.12);border:2px solid rgba(245,158,11,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:32px;}
+.brand-tag{font-size:9px;letter-spacing:.25em;color:var(--amber);font-weight:800;margin-bottom:6px;}
+.landing-title{font-size:28px;font-weight:800;line-height:1.2;margin-bottom:10px;text-align:center;}
+.landing-sub{font-size:13px;color:var(--sec);line-height:1.7;text-align:center;margin-bottom:36px;}
+.feature-row{display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--card);border-radius:10px;border:1px solid var(--border);margin-bottom:8px;max-width:380px;width:100%;}
+.feature-icon{font-size:20px;flex-shrink:0;}
+.feature-text{font-size:13px;font-weight:500;}
+.btn-primary{width:100%;max-width:380px;padding:14px;border-radius:12px;border:none;background:var(--amber);color:#0d0f1a;font-size:14px;font-weight:800;margin-bottom:10px;}
+.btn-secondary{width:100%;max-width:380px;padding:12px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--sec);font-size:13px;font-weight:600;}
+.demo-box{margin-top:24px;padding:10px 16px;background:rgba(14,165,233,.08);border-radius:8px;border:1px solid rgba(14,165,233,.2);max-width:380px;width:100%;font-size:10px;color:var(--teal);line-height:1.7;}
+code{background:rgba(14,165,233,.15);padding:1px 5px;border-radius:3px;font-family:monospace;}
+
+/* ── AUTH SCREENS ─────────────────────────────────────────────── */
+.auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg);}
+.auth-card{width:100%;max-width:380px;background:var(--card);border-radius:16px;padding:28px;border:1px solid var(--border);}
+.auth-title{font-size:22px;font-weight:800;margin-bottom:4px;}
+.auth-sub{font-size:12px;color:var(--sec);margin-bottom:24px;}
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:11px;color:var(--dim);font-weight:700;letter-spacing:.08em;margin-bottom:5px;}
+.field input{width:100%;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:13px;outline:none;}
+.field input:focus{border-color:var(--amber);}
+.auth-err{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:var(--red);font-size:11px;padding:8px 12px;border-radius:7px;margin-bottom:12px;}
+.auth-link{font-size:12px;color:var(--sec);text-align:center;margin-top:12px;}
+.auth-link a{color:var(--amber);cursor:pointer;text-decoration:none;}
+.back-link{font-size:11px;color:var(--dim);cursor:pointer;margin-bottom:16px;display:inline-flex;align-items:center;gap:4px;}
+
+/* ── PHONE FRAME ──────────────────────────────────────────────── */
+#v-user-app{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--bg);}
+.phone{width:375px;height:812px;background:var(--bg);border-radius:40px;border:7px solid #1a1d2e;display:flex;flex-direction:column;overflow:hidden;}
+.status-bar{padding:10px 18px 0;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
+.status-time{font-size:12px;font-weight:800;}
+.app-header{padding:5px 14px 8px;flex-shrink:0;}
+.header-inner{display:flex;align-items:center;justify-content:space-between;}
+.header-brand{font-size:8px;letter-spacing:.22em;color:var(--amber);font-weight:800;}
+.header-title{font-size:19px;font-weight:800;}
+.header-actions{display:flex;gap:6px;}
+.icon-btn{width:34px;height:34px;border-radius:10px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--sec);position:relative;}
+.notif-dot{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--red);border:1.5px solid var(--bg);}
+.phone-content{flex:1;overflow-y:auto;display:flex;flex-direction:column;}
+.tab-content{padding:0 12px 12px;}
+.bottom-nav{background:#13151f;border-top:1px solid var(--border);padding:8px 0 10px;display:flex;flex-shrink:0;}
+.nav-btn{flex:1;padding:4px 0;background:transparent;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;}
+.nav-icon{font-size:19px;}
+.nav-label{font-size:8px;font-weight:700;letter-spacing:.06em;}
+
+/* ── JOB CARD ─────────────────────────────────────────────────── */
+.job-card{background:var(--card);border-radius:12px;margin-bottom:10px;border:1px solid var(--border);overflow:hidden;transition:border-color .2s;}
+.job-card.urgent{border-color:var(--red);}
+.job-card.expiring{border-color:var(--amber);}
+.card-header{padding:12px 13px;cursor:pointer;}
+.card-top{display:flex;gap:10px;align-items:flex-start;}
+.company-avatar{width:42px;height:42px;border-radius:10px;flex-shrink:0;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--amber);font-family:monospace;letter-spacing:1px;}
+.card-meta{flex:1;min-width:0;}
+.card-role{font-size:13px;font-weight:700;display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:2px;}
+.card-company{font-size:11px;color:var(--sec);}
+.match-pct{text-align:right;flex-shrink:0;}
+.match-num{font-size:15px;font-weight:800;color:var(--amber);}
+.match-lbl{font-size:9px;color:var(--dim);letter-spacing:.06em;}
+.tags{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap;}
+.pill{font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;white-space:nowrap;letter-spacing:.04em;}
+.pill-dim{background:var(--surface);color:var(--sec);}
+.pill-amber{background:rgba(245,158,11,.15);color:var(--amber);border:1px solid rgba(245,158,11,.3);}
+.pill-red{background:rgba(239,68,68,.12);color:var(--red);border:1px solid rgba(239,68,68,.3);}
+.pill-orange{background:rgba(251,146,60,.12);color:var(--orange);border:1px solid rgba(251,146,60,.3);}
+.pill-teal{background:rgba(14,165,233,.12);color:var(--teal);border:1px solid rgba(14,165,233,.3);}
+.pill-green{background:rgba(34,197,94,.12);color:var(--green);border:1px solid rgba(34,197,94,.3);}
+.card-dates{display:flex;gap:14px;margin-top:8px;flex-wrap:wrap;}
+.date-item{font-size:11px;display:flex;align-items:center;gap:4px;}
+.date-icon{font-size:11px;color:var(--amber);}
+.expiring-warn{margin-top:5px;font-size:10px;color:var(--amber);display:flex;align-items:center;gap:4px;}
+.card-stats{display:flex;align-items:center;justify-content:space-between;margin-top:8px;}
+.crowd-meter{display:flex;align-items:center;gap:4px;}
+.crowd-dot{width:5px;height:5px;border-radius:50%;background:var(--border);}
+.crowd-lbl{font-size:10px;font-weight:700;}
+.hot-stats{display:flex;gap:10px;font-size:10px;color:var(--dim);}
+
+/* Expanded card body */
+.card-body{padding:0 13px 13px;border-top:1px solid var(--border);}
+.card-desc{font-size:11px;color:var(--sec);line-height:1.65;margin-top:10px;}
+.details-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px;}
+.detail-box{background:var(--surface);border-radius:8px;padding:8px;}
+.detail-lbl{font-size:8px;color:var(--dim);letter-spacing:.08em;margin-bottom:3px;}
+.detail-val{font-size:10px;font-weight:700;line-height:1.3;}
+.stars{display:flex;gap:2px;align-items:center;margin-top:8px;}
+.star{font-size:12px;}
+.rating-lbl{font-size:10px;color:var(--sec);margin-left:4px;}
+.seat-bar-wrap{margin-top:10px;}
+.seat-bar-labels{display:flex;justify-content:space-between;margin-bottom:4px;font-size:10px;}
+.seat-bar-track{height:3px;background:var(--border);border-radius:2px;}
+.seat-bar-fill{height:3px;border-radius:2px;transition:width .4s;}
+.card-actions{display:flex;gap:6px;margin-top:12px;}
+.action-btn{flex:1;padding:8px 3px;border-radius:8px;font-size:10px;font-weight:700;border:1px solid var(--border);background:var(--surface);color:var(--sec);display:flex;align-items:center;justify-content:center;gap:4px;transition:all .15s;}
+.action-btn.active-amber{border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.12);color:var(--amber);}
+.action-btn.active-green{border-color:rgba(34,197,94,.5);background:rgba(34,197,94,.12);color:var(--green);}
+.action-btn.active-teal{border-color:rgba(14,165,233,.5);background:rgba(14,165,233,.12);color:var(--teal);}
+.action-btn.active-purple{border-color:rgba(168,85,247,.5);background:rgba(168,85,247,.12);color:var(--purple);}
+
+/* Prep kit */
+.prep-kit{background:var(--bg);border-radius:10px;padding:12px;margin-top:10px;border:1px solid rgba(14,165,233,.2);}
+.prep-title{font-size:10px;font-weight:800;color:var(--teal);letter-spacing:.1em;margin-bottom:8px;display:flex;justify-content:space-between;}
+.prep-item{display:flex;align-items:center;gap:8px;padding:7px 0;cursor:pointer;border-bottom:1px solid var(--border);}
+.prep-item:last-child{border-bottom:none;}
+.check-box{width:17px;height:17px;border-radius:4px;flex-shrink:0;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.check-box.done{background:var(--green);border-color:var(--green);}
+.prep-doc{font-size:11px;transition:all .15s;}
+.prep-tip{margin-top:10px;padding:8px 10px;background:rgba(14,165,233,.08);border-radius:7px;border:1px solid rgba(14,165,233,.15);font-size:10px;color:var(--teal);line-height:1.6;}
+.attendance-tracker{margin-top:10px;background:var(--surface);border-radius:8px;padding:10px;}
+.att-lbl{font-size:10px;color:var(--dim);letter-spacing:.06em;margin-bottom:6px;}
+.att-btns{display:flex;gap:6px;flex-wrap:wrap;}
+.att-btn{padding:5px 10px;border-radius:20px;font-size:10px;font-weight:700;border:1px solid var(--border);background:var(--card);color:var(--dim);cursor:pointer;transition:all .15s;}
+
+/* ── ZONES (Alerts tab) ──────────────────────────────────────── */
+.zone-chips{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;}
+.zone-chip{padding:6px 11px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;border:1.5px solid var(--border);background:var(--card);color:var(--dim);display:flex;align-items:center;gap:5px;transition:all .15s;}
+.zone-chip.active{border-color:var(--amber);background:rgba(245,158,11,.1);color:var(--amber);}
+.zone-dot{width:6px;height:6px;border-radius:50%;}
+.zone-info-card{background:var(--card);border-radius:10px;padding:10px 12px;margin-bottom:12px;border:1px solid rgba(245,158,11,.25);display:flex;align-items:center;justify-content:space-between;}
+.zone-radar{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(245,158,11,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.zone-radar-inner{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(245,158,11,.4);display:flex;align-items:center;justify-content:center;}
+.zone-radar-dot{width:7px;height:7px;border-radius:50%;background:var(--amber);}
+.empty-state{text-align:center;padding:40px 16px;color:var(--dim);}
+.empty-icon{font-size:36px;display:block;margin-bottom:8px;opacity:.4;}
+
+/* ── FILTERS (Feed tab) ──────────────────────────────────────── */
+.search-bar{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:10px;padding:8px 12px;border:1px solid var(--border);margin-bottom:10px;}
+.search-bar input{flex:1;background:transparent;border:none;outline:none;font-size:12px;color:var(--text);}
+.filter-chips{display:flex;gap:5px;margin-bottom:10px;overflow-x:auto;padding-bottom:2px;}
+.filter-chip{padding:6px 12px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0;white-space:nowrap;border:1px solid var(--border);background:var(--card);color:var(--dim);transition:all .15s;}
+.filter-chip.active{border-color:var(--amber);background:rgba(245,158,11,.12);color:var(--amber);}
+.purge-notice{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:10px;color:var(--red);font-weight:700;display:flex;align-items:center;gap:8px;}
+.results-count{font-size:10px;color:var(--dim);margin-bottom:8px;}
+
+/* ── MAP TAB ─────────────────────────────────────────────────── */
+.map-svg-wrap{background:var(--card);border-radius:12px;overflow:hidden;margin-bottom:10px;}
+.map-zone-row{background:var(--card);border-radius:10px;padding:10px 12px;margin-bottom:8px;border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.map-zone-info{display:flex;align-items:center;gap:10px;}
+.map-zone-dot{width:10px;height:10px;border-radius:50%;}
+.status-badge{font-size:10px;padding:3px 9px;border-radius:20px;font-weight:700;}
+.status-active{background:rgba(34,197,94,.12);color:var(--green);border:1px solid rgba(34,197,94,.3);}
+.status-paused{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.25);}
+
+/* ── PROFILE TAB ─────────────────────────────────────────────── */
+.profile-card{background:var(--card);border-radius:12px;padding:14px;margin-bottom:10px;border:1px solid var(--border);}
+.profile-top{display:flex;gap:12px;align-items:center;margin-bottom:12px;}
+.avatar{width:50px;height:50px;border-radius:14px;background:rgba(245,158,11,.12);border:1.5px solid rgba(245,158,11,.3);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:var(--amber);font-family:monospace;}
+.profile-name{font-size:15px;font-weight:800;}
+.profile-loc{font-size:11px;color:var(--dim);margin-top:2px;}
+.skill-tags{display:flex;gap:5px;flex-wrap:wrap;}
+.skill-tag{font-size:10px;padding:3px 8px;border-radius:20px;background:var(--surface);color:var(--sec);border:1px solid var(--border);}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+.stat-card{background:var(--card);border-radius:10px;padding:12px;border:1px solid var(--border);}
+.stat-icon{font-size:18px;display:block;margin-bottom:6px;}
+.stat-num{font-size:24px;font-weight:800;}
+.stat-lbl{font-size:11px;color:var(--dim);margin-top:2px;}
+.notif-prefs{background:var(--card);border-radius:12px;padding:12px 14px;border:1px solid var(--border);}
+.prefs-title{font-size:9px;font-weight:700;color:var(--dim);letter-spacing:.1em;margin-bottom:10px;}
+.pref-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);}
+.pref-row:last-child{border-bottom:none;}
+.pref-lbl{font-size:12px;}
+.toggle{width:36px;height:20px;border-radius:10px;border:1px solid var(--border);display:flex;align-items:center;padding:0 3px;cursor:pointer;transition:all .2s;flex-shrink:0;}
+.toggle.on{background:var(--amber);border-color:var(--amber);justify-content:flex-end;}
+.toggle.off{background:var(--surface);justify-content:flex-start;}
+.toggle-knob{width:14px;height:14px;border-radius:50%;}
+.toggle.on .toggle-knob{background:#0d0f1a;}
+.toggle.off .toggle-knob{background:var(--dim);}
+.logout-btn{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(239,68,68,.3);background:rgba(239,68,68,.08);color:var(--red);font-size:13px;font-weight:700;margin-top:10px;cursor:pointer;}
+
+/* ── ADMIN APP ────────────────────────────────────────────────── */
+#v-admin-app{min-height:100vh;display:flex;background:#0f1117;}
+.admin-sidebar{width:220px;background:#13151f;border-right:1px solid #2c3148;padding:24px 0;flex-shrink:0;display:flex;flex-direction:column;}
+.admin-brand{padding:0 20px 24px;border-bottom:1px solid #2c3148;}
+.admin-brand-tag{font-size:8px;letter-spacing:.2em;color:var(--amber);font-weight:800;}
+.admin-brand-name{font-size:16px;font-weight:800;color:#e8ecf5;}
+.admin-brand-sub{font-size:10px;color:#50577a;margin-top:2px;}
+.admin-nav{padding:16px 0;flex:1;}
+.admin-nav-btn{width:100%;padding:10px 20px;border:none;background:transparent;color:#50577a;font-size:13px;font-weight:600;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px;transition:all .15s;}
+.admin-nav-btn.active{background:rgba(245,158,11,.1);color:var(--amber);border-right:2px solid var(--amber);}
+.admin-nav-btn:hover:not(.active){background:rgba(255,255,255,.03);color:#8892b0;}
+.admin-nav-icon{font-size:16px;}
+.admin-sidebar-footer{padding:16px 20px;border-top:1px solid #2c3148;}
+.admin-main{flex:1;overflow-y:auto;padding:28px;}
+.admin-page-title{font-size:22px;font-weight:800;color:#e8ecf5;margin-bottom:4px;}
+.admin-page-sub{font-size:12px;color:#50577a;margin-bottom:24px;}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.stat-box{background:#1f2433;border-radius:12px;padding:16px;border:1px solid #2c3148;}
+.stat-box-icon{font-size:22px;margin-bottom:10px;display:block;}
+.stat-box-num{font-size:28px;font-weight:800;color:#e8ecf5;}
+.stat-box-lbl{font-size:11px;color:#50577a;margin-top:4px;}
+.admin-table-wrap{background:#1f2433;border-radius:12px;border:1px solid #2c3148;overflow:hidden;}
+.admin-table-header{padding:14px 18px;border-bottom:1px solid #2c3148;display:flex;align-items:center;justify-content:space-between;}
+.admin-table-title{font-size:14px;font-weight:700;color:#e8ecf5;}
+.btn-add{padding:8px 16px;border-radius:8px;border:none;background:var(--amber);color:#0d0f1a;font-size:12px;font-weight:700;cursor:pointer;}
+table{width:100%;border-collapse:collapse;}
+th{padding:10px 14px;font-size:10px;font-weight:700;color:#50577a;letter-spacing:.08em;text-align:left;border-bottom:1px solid #2c3148;}
+td{padding:12px 14px;font-size:12px;color:#8892b0;border-bottom:1px solid #1a1e2c;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(255,255,255,.02);}
+.td-role{font-weight:600;color:#e8ecf5;font-size:13px;}
+.td-badge{display:inline-flex;align-items:center;gap:4px;}
+.tbl-btn{padding:4px 10px;border-radius:6px;font-size:10px;font-weight:700;cursor:pointer;border:none;margin-right:4px;}
+.tbl-btn-edit{background:rgba(14,165,233,.15);color:var(--teal);}
+.tbl-btn-delete{background:rgba(239,68,68,.12);color:var(--red);}
+.tbl-btn-verify{background:rgba(34,197,94,.12);color:var(--green);}
+.tbl-btn-expire{background:rgba(245,158,11,.12);color:var(--amber);}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:999;padding:20px;}
+.modal-box{background:#1f2433;border-radius:16px;padding:24px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;border:1px solid #2c3148;}
+.modal-title{font-size:18px;font-weight:800;color:#e8ecf5;margin-bottom:4px;}
+.modal-sub{font-size:11px;color:#50577a;margin-bottom:20px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.form-field{margin-bottom:0;}
+.form-field.full{grid-column:span 2;}
+.form-field label{display:block;font-size:10px;color:#50577a;font-weight:700;letter-spacing:.08em;margin-bottom:4px;}
+.form-field input,.form-field select,.form-field textarea{width:100%;padding:9px 11px;background:#13151f;border:1px solid #2c3148;border-radius:8px;color:#e8ecf5;font-size:12px;outline:none;font-family:inherit;}
+.form-field textarea{height:72px;resize:vertical;}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--amber);}
+.modal-actions{display:flex;gap:8px;margin-top:20px;justify-content:flex-end;}
+.btn-cancel{padding:9px 18px;border-radius:8px;border:1px solid #2c3148;background:transparent;color:#8892b0;font-size:12px;font-weight:600;cursor:pointer;}
+.btn-save{padding:9px 18px;border-radius:8px;border:none;background:var(--amber);color:#0d0f1a;font-size:12px;font-weight:700;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     LANDING SCREEN
+════════════════════════════════════════════════════════════════ -->
+<div id="v-landing">
+  <div class="brand-icon">📍</div>
+  <p class="brand-tag">WALKIN.IN</p>
+  <h1 class="landing-title">Walk-in interviews,<br>right where you are.</h1>
+  <p class="landing-sub">Real-time geofenced alerts. Verified listings.<br>Never miss a walk-in near you again.</p>
+  <div class="feature-row"><span class="feature-icon">📡</span><span class="feature-text">Hyper-local geofenced zone alerts</span></div>
+  <div class="feature-row"><span class="feature-icon">🔔</span><span class="feature-text">Instant notifications for new walk-ins</span></div>
+  <div class="feature-row"><span class="feature-icon">✅</span><span class="feature-text">Verified listings with complete details</span></div>
+  <div class="feature-row"><span class="feature-icon">🗑️</span><span class="feature-text">Auto-purge of expired listings</span></div>
+  <br>
+  <button class="btn-primary" onclick="showView('v-user-login')">Start Job Search →</button>
+  <button class="btn-secondary" onclick="showView('v-admin-login')">Admin Portal</button>
+  <div class="demo-box">
+    <strong>Demo credentials:</strong><br>
+    User: <code>arjun@demo.com</code> / <code>demo123</code><br>
+    Admin: <code>admin@walkin.in</code> / <code>Admin@2024</code> + key: <code>WALKIN2024</code>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     USER LOGIN / REGISTER
+════════════════════════════════════════════════════════════════ -->
+<div id="v-user-login" class="auth-screen hidden">
+  <div class="auth-card">
+    <span class="back-link" onclick="showView('v-landing')">← Back</span>
+    <h2 class="auth-title">Welcome back 👋</h2>
+    <p class="auth-sub">Sign in to access your job alerts</p>
+    <div id="user-login-form">
+      <div id="user-err" class="auth-err hidden"></div>
+      <div class="field"><label>EMAIL</label><input id="ul-email" type="email" placeholder="arjun@demo.com"/></div>
+      <div class="field"><label>PASSWORD</label><input id="ul-pass" type="password" placeholder="••••••••"/></div>
+      <button class="btn-primary" onclick="doUserLogin()">Sign In →</button>
+      <p class="auth-link">New here? <a onclick="toggleRegister(true)">Create account</a></p>
+    </div>
+    <div id="user-register-form" class="hidden">
+      <div id="reg-err" class="auth-err hidden"></div>
+      <div class="field"><label>FULL NAME</label><input id="reg-name" type="text" placeholder="Arjun Menon"/></div>
+      <div class="field"><label>EMAIL</label><input id="reg-email" type="email" placeholder="you@example.com"/></div>
+      <div class="field"><label>PASSWORD</label><input id="reg-pass" type="password" placeholder="Min 6 characters"/></div>
+      <button class="btn-primary" onclick="doRegister()">Create Account →</button>
+      <p class="auth-link">Already have an account? <a onclick="toggleRegister(false)">Sign in</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     ADMIN LOGIN
+════════════════════════════════════════════════════════════════ -->
+<div id="v-admin-login" class="auth-screen hidden">
+  <div class="auth-card">
+    <span class="back-link" onclick="showView('v-landing')">← Back</span>
+    <h2 class="auth-title">Admin Portal 🔐</h2>
+    <p class="auth-sub">Restricted access — authorised personnel only</p>
+    <div id="admin-err" class="auth-err hidden"></div>
+    <div class="field"><label>ADMIN EMAIL</label><input id="al-email" type="email" placeholder="admin@walkin.in"/></div>
+    <div class="field"><label>PASSWORD</label><input id="al-pass" type="password" placeholder="••••••••"/></div>
+    <div class="field"><label>SECRET KEY</label><input id="al-key" type="password" placeholder="Your admin secret key"/></div>
+    <button class="btn-primary" onclick="doAdminLogin()">Access Admin Panel →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     USER APP  (Phone Frame)
+════════════════════════════════════════════════════════════════ -->
+<div id="v-user-app" class="hidden">
+  <div class="phone">
+    <div class="status-bar">
+      <span class="status-time">9:41</span>
+      <span style="font-size:11px;font-weight:700">▊▊▊▊</span>
+    </div>
+    <div class="app-header">
+      <div class="header-inner">
+        <div>
+          <div class="header-brand">WALKIN.IN</div>
+          <div class="header-title" id="tab-title">My Alerts</div>
+        </div>
+        <div class="header-actions">
+          <div class="icon-btn">🔍</div>
+          <div class="icon-btn" id="notif-bell" onclick="alert('No new notifications')">🔔<div class="notif-dot" id="notif-dot"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-content">
+      <!-- Tab: My Alerts -->
+      <div id="tab-alerts" class="tab-content"></div>
+      <!-- Tab: Global Feed -->
+      <div id="tab-feed" class="tab-content hidden"></div>
+      <!-- Tab: Map -->
+      <div id="tab-map" class="tab-content hidden"></div>
+      <!-- Tab: Profile -->
+      <div id="tab-profile" class="tab-content hidden"></div>
+    </div>
+    <div class="bottom-nav">
+      <button class="nav-btn" id="nav-alerts" onclick="switchTab('alerts')">
+        <span class="nav-icon">🔔</span><span class="nav-label" style="color:var(--amber)">MY ALERTS</span>
+      </button>
+      <button class="nav-btn" id="nav-feed" onclick="switchTab('feed')">
+        <span class="nav-icon" style="color:var(--dim)">📋</span><span class="nav-label" style="color:var(--dim)">GLOBAL FEED</span>
+      </button>
+      <button class="nav-btn" id="nav-map" onclick="switchTab('map')">
+        <span class="nav-icon" style="color:var(--dim)">🗺️</span><span class="nav-label" style="color:var(--dim)">MAP</span>
+      </button>
+      <button class="nav-btn" id="nav-profile" onclick="switchTab('profile')">
+        <span class="nav-icon" style="color:var(--dim)">👤</span><span class="nav-label" style="color:var(--dim)">PROFILE</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     ADMIN APP (Full width)
+════════════════════════════════════════════════════════════════ -->
+<div id="v-admin-app" class="hidden">
+  <div class="admin-sidebar">
+    <div class="admin-brand">
+      <div class="admin-brand-tag">WALKIN.IN</div>
+      <div class="admin-brand-name">Admin Panel</div>
+      <div class="admin-brand-sub">Full control dashboard</div>
+    </div>
+    <div class="admin-nav">
+      <button class="admin-nav-btn active" id="an-dashboard" onclick="adminTab('dashboard')"><span class="admin-nav-icon">📊</span> Dashboard</button>
+      <button class="admin-nav-btn" id="an-jobs" onclick="adminTab('jobs')"><span class="admin-nav-icon">💼</span> Job Listings</button>
+      <button class="admin-nav-btn" id="an-users" onclick="adminTab('users')"><span class="admin-nav-icon">👥</span> Users</button>
+    </div>
+    <div class="admin-sidebar-footer">
+      <button class="logout-btn" style="background:rgba(239,68,68,.08);color:var(--red);border:1px solid rgba(239,68,68,.25);padding:8px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;width:100%;" onclick="doLogout()">Sign Out</button>
+    </div>
+  </div>
+  <div class="admin-main">
+    <div id="admin-dashboard-panel"></div>
+    <div id="admin-jobs-panel" class="hidden"></div>
+    <div id="admin-users-panel" class="hidden"></div>
+  </div>
+</div>
+
+<!-- Job Add/Edit Modal -->
+<div id="job-modal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div class="modal-title" id="modal-title">Add New Walk-in</div>
+    <div class="modal-sub">Fill in the walk-in interview details below</div>
+    <input type="hidden" id="modal-job-id"/>
+    <div class="form-grid">
+      <div class="form-field"><label>COMPANY</label><input id="mf-company" placeholder="Infosys BPM"/></div>
+      <div class="form-field"><label>ROLE</label><input id="mf-role" placeholder="Customer Support"/></div>
+      <div class="form-field full"><label>LOCATION</label><input id="mf-location" placeholder="Infopark, Kakkanad"/></div>
+      <div class="form-field"><label>SALARY</label><input id="mf-salary" placeholder="₹18,000 – 22,000 / mo"/></div>
+      <div class="form-field"><label>JOB TYPE</label>
+        <select id="mf-type"><option>Full Time</option><option>Part Time</option><option>Contract</option><option>Full Time / Part Time</option></select>
+      </div>
+      <div class="form-field"><label>LAST INTERVIEW DATE</label><input id="mf-lastdate" type="date"/></div>
+      <div class="form-field"><label>TIME WINDOW</label><input id="mf-time" placeholder="9:00 AM – 4:00 PM"/></div>
+      <div class="form-field"><label>CATEGORY</label>
+        <select id="mf-category">
+          <option>BPO / Customer Service</option><option>Banking / Finance</option>
+          <option>IT / Operations</option><option>Sales / Marketing</option>
+          <option>Logistics / Warehouse</option><option>Finance / NBFC</option>
+          <option>Retail / Sales</option><option>Healthcare</option>
+          <option>Education / Training</option><option>Tourism / Hospitality</option>
+        </select>
+      </div>
+      <div class="form-field"><label>TOTAL SEATS</label><input id="mf-seats" type="number" placeholder="50"/></div>
+      <div class="form-field"><label>SEATS LEFT</label><input id="mf-seatsleft" type="number" placeholder="30"/></div>
+      <div class="form-field"><label>DRESS CODE</label><input id="mf-dress" placeholder="Formal"/></div>
+      <div class="form-field"><label>COMPANY ABBR (2 letters)</label><input id="mf-abbr" placeholder="IB" maxlength="2"/></div>
+      <div class="form-field full"><label>JOB DESCRIPTION</label><textarea id="mf-desc" placeholder="Describe the role and requirements..."></textarea></div>
+      <div class="form-field full"><label>REQUIRED DOCUMENTS (one per line)</label><textarea id="mf-docs" placeholder="Resume&#10;Aadhar Card&#10;PAN Card"></textarea></div>
+      <div class="form-field full"><label>INTERVIEW TIP</label><input id="mf-tip" placeholder="Quick insider tip for candidates..."/></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" onclick="saveJob()">Save Job →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════════
+const S = {
+  user: null,
+  jobs: [],
+  zones: [],
+  savedIds: new Set(),
+  goingIds: new Set(),
+  checkedDocs: new Set(),
+  expandedId: null,
+  prepKitId: null,
+  currentTab: 'alerts',
+  activeZoneId: 1,
+  feedFilter: 'all',
+  feedSearch: '',
+  attendance: {},   // jobId -> 'attended'|'offer'|'rejected'
+};
+
+const ZONE_COLORS = ['#f59e0b','#0ea5e9','#a855f7','#22c55e','#fb923c'];
+const TODAY = '2026-05-27';
+
+// ═══════════════════════════════════════════════════════════════════
+// VIEW ROUTING
+// ═══════════════════════════════════════════════════════════════════
+function showView(id) {
+  ['v-landing','v-user-login','v-admin-login','v-user-app','v-admin-app']
+    .forEach(v => document.getElementById(v).classList.toggle('hidden', v !== id));
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// API HELPERS
+// ═══════════════════════════════════════════════════════════════════
+async function api(method, path, body) {
+  const opts = { method, headers: {'Content-Type':'application/json'}, credentials: 'include' };
+  if (body) opts.body = JSON.stringify(body);
+  const res = await fetch(path, opts);
+  return res.json();
+}
+const get  = path        => api('GET',    path);
+const post = (path, b)   => api('POST',   path, b);
+const put  = (path, b)   => api('PUT',    path, b);
+const del  = path        => api('DELETE', path);
+
+// ═══════════════════════════════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════════════════════════════
+function setErr(id, msg) {
+  const el = document.getElementById(id);
+  el.textContent = msg; el.classList.toggle('hidden', !msg);
+}
+
+async function doUserLogin() {
+  const email = document.getElementById('ul-email').value;
+  const password = document.getElementById('ul-pass').value;
+  const r = await post('/api/auth/login', {email, password});
+  if (r.success) { S.user = r.data; await loadUserApp(); showView('v-user-app'); }
+  else setErr('user-err', r.message);
+}
+
+async function doRegister() {
+  const name = document.getElementById('reg-name').value;
+  const email = document.getElementById('reg-email').value;
+  const password = document.getElementById('reg-pass').value;
+  if (!name || !email || !password) return setErr('reg-err','All fields required.');
+  const r = await post('/api/auth/register', {name, email, password});
+  if (r.success) { S.user = r.data; await loadUserApp(); showView('v-user-app'); }
+  else setErr('reg-err', r.message);
+}
+
+async function doAdminLogin() {
+  const email = document.getElementById('al-email').value;
+  const password = document.getElementById('al-pass').value;
+  const secretKey = document.getElementById('al-key').value;
+  const r = await post('/api/auth/admin', {email, password, secretKey});
+  if (r.success) { S.user = r.data; await loadAdminApp(); showView('v-admin-app'); }
+  else setErr('admin-err', r.message);
+}
+
+async function doLogout() {
+  await post('/api/auth/logout');
+  S.user = null; S.jobs = []; S.zones = [];
+  showView('v-landing');
+}
+
+function toggleRegister(show) {
+  document.getElementById('user-login-form').classList.toggle('hidden', show);
+  document.getElementById('user-register-form').classList.toggle('hidden', !show);
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// USER APP BOOTSTRAP
+// ═══════════════════════════════════════════════════════════════════
+async function loadUserApp() {
+  const [jobsR, zonesR, stateR] = await Promise.all([
+    get('/api/jobs'), get('/api/jobs/zones'), get('/api/jobs/my/state')
+  ]);
+  S.jobs  = jobsR.data  || [];
+  S.zones = zonesR.data || [];
+  if (stateR.data) {
+    S.savedIds = new Set(stateR.data.saved || []);
+    S.goingIds = new Set(stateR.data.going || []);
+  }
+  renderAlertsTab();
+  renderFeedTab();
+  renderMapTab();
+  renderProfileTab();
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// TAB SWITCHING
+// ═══════════════════════════════════════════════════════════════════
+const TAB_TITLES = {alerts:'My Alerts', feed:'Global Feed', map:'Zone Map', profile:'Profile'};
+function switchTab(tab) {
+  S.currentTab = tab;
+  ['alerts','feed','map','profile'].forEach(t => {
+    document.getElementById('tab-'+t).classList.toggle('hidden', t !== tab);
+    const nb = document.getElementById('nav-'+t);
+    const icon = nb.querySelector('.nav-icon');
+    const lbl  = nb.querySelector('.nav-label');
+    const active = t === tab;
+    icon.style.color = active ? 'var(--amber)' : 'var(--dim)';
+    lbl.style.color  = active ? 'var(--amber)' : 'var(--dim)';
+  });
+  document.getElementById('tab-title').textContent = TAB_TITLES[tab];
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// DATE HELPERS
+// ═══════════════════════════════════════════════════════════════════
+function fmtDate(d) {
+  return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+}
+function fmtRange(dates, last) {
+  return dates.length > 1 ? `${fmtDate(dates[0])} – ${fmtDate(last)}` : fmtDate(last);
+}
+function isExpiringSoon(last) {
+  const diff = (new Date(last) - new Date(TODAY)) / 86400000;
+  return diff >= 0 && diff <= 1;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// JOB CARD RENDERER
+// ═══════════════════════════════════════════════════════════════════
+function hotBadge(score) {
+  if (score > 700) return `<span class="pill pill-red">🔥 HOT</span>`;
+  if (score > 400) return `<span class="pill pill-amber">↑ TRENDING</span>`;
+  return '';
+}
+function crowdDots(seatsLeft, seats) {
+  const pct = seatsLeft / seats;
+  const [lbl, color] = pct > 0.5 ? ['Low','var(--green)'] : pct > 0.2 ? ['Medium','var(--amber)'] : ['High','var(--red)'];
+  const dots = [1,2,3].map(i =>
+    `<div class="crowd-dot" style="background:${(lbl==='Low'&&i===1)||(lbl==='Medium'&&i<=2)||lbl==='High' ? color : 'var(--border)'}"></div>`
+  ).join('');
+  return `<div class="crowd-meter">${dots}<span class="crowd-lbl" style="color:${color}">${lbl}</span></div>`;
+}
+function seatBar(seatsLeft, seats) {
+  const pct = Math.round((seatsLeft/seats)*100);
+  const color = pct<20?'var(--red)':pct<40?'var(--amber)':'var(--green)';
+  return `<div class="seat-bar-wrap">
+    <div class="seat-bar-labels"><span style="font-size:10px;color:var(--dim)">Seats remaining</span><span style="font-size:10px;font-weight:700;color:${color}">${seatsLeft} / ${seats}</span></div>
+    <div class="seat-bar-track"><div class="seat-bar-fill" style="width:${pct}%;background:${color}"></div></div>
+  </div>`;
+}
+function starsHtml(rating) {
+  return [1,2,3,4,5].map(i=>`<span class="star">${i<=rating?'⭐':'☆'}</span>`).join('');
+}
+function salBadge(benchmark) {
+  if (benchmark==='above') return `<span style="color:var(--green)">↑ Above market</span>`;
+  if (benchmark==='below') return `<span style="color:var(--red)">↓ Below market</span>`;
+  return `<span style="color:var(--amber)">= Market rate</span>`;
+}
+
+function renderPrepKit(job) {
+  const docs = job.docs.map((doc,i) => {
+    const key = `${job.id}-${i}`;
+    const done = S.checkedDocs.has(key);
+    return `<div class="prep-item" onclick="toggleDoc('${key}')">
+      <div class="check-box ${done?'done'}">${done?'✓':''}</div>
+      <span class="prep-doc" style="color:${done?'var(--green)':'var(--text)'};text-decoration:${done?'line-through':'none'}">${doc}</span>
+    </div>`;
+  }).join('');
+  const done = job.docs.filter((_,i)=>S.checkedDocs.has(`${job.id}-${i}`)).length;
+  const tip = job.interviewTip || 'Arrive 20 minutes early. Bring originals + 2 photocopies of every document.';
+  return `<div class="prep-kit">
+    <div class="prep-title"><span>✦ PREP KIT — REQUIRED DOCUMENTS</span><span style="color:${done===job.docs.length?'var(--green)':'var(--dim)'}">${done}/${job.docs.length} ready</span></div>
+    ${docs}
+    <div class="prep-tip">💡 <strong>Insider tip:</strong> ${tip}</div>
+  </div>`;
+}
+
+function renderCard(job) {
+  const saved   = S.savedIds.has(job.id);
+  const going   = S.goingIds.has(job.id);
+  const expanded = S.expandedId === job.id;
+  const showPrep = S.prepKitId  === job.id;
+  const expiring = isExpiringSoon(job.lastDate);
+  const attended = S.attendance[job.id];
+  const urgent   = job.urgent;
+  const cardClass = urgent ? 'job-card urgent' : expiring ? 'job-card expiring' : 'job-card';
+
+  const expandedBody = expanded ? `
+  <div class="card-body">
+    <p class="card-desc">${job.description}</p>
+    <div class="details-grid">
+      <div class="detail-box"><div class="detail-lbl">SALARY</div><div class="detail-val" style="color:var(--green)">${job.salary}</div></div>
+      <div class="detail-box"><div class="detail-lbl">DRESS CODE</div><div class="detail-val">${job.dresscode}</div></div>
+      <div class="detail-box"><div class="detail-lbl">TYPE</div><div class="detail-val">${job.type}</div></div>
+      <div class="detail-box"><div class="detail-lbl">SALARY vs MARKET</div><div class="detail-val">${salBadge(job.salaryBenchmark)}</div></div>
+    </div>
+    <div class="stars">${starsHtml(Math.round(job.companyRating))}<span class="rating-lbl">${job.companyRating}/5 company rating</span></div>
+    ${seatBar(job.seatsLeft, job.seats)}
+    ${showPrep ? renderPrepKit(job) : ''}
+    <div class="card-actions">
+      <button class="action-btn ${saved?'active-amber':''}" onclick="doSave(${job.id})">🔖 ${saved?'Saved':'Save'}</button>
+      <button class="action-btn ${going?'active-green':''}" onclick="doGoing(${job.id})">${going?'✅ Going':'👋 Going'}</button>
+      <button class="action-btn ${showPrep?'active-teal':''}" onclick="doPrep(${job.id})">📋 ${showPrep?'Close':'Prep Kit'}</button>
+      <button class="action-btn active-purple" onclick="doShare(${job.id})">📤 Share</button>
+    </div>
+    ${going ? `
+    <div class="attendance-tracker">
+      <div class="att-lbl">HOW DID IT GO?</div>
+      <div class="att-btns">
+        <button class="att-btn" style="${attended==='attended'?'border-color:var(--teal);color:var(--teal);background:rgba(14,165,233,.12)':''}" onclick="setAtt(${job.id},'attended')">Attended</button>
+        <button class="att-btn" style="${attended==='offer'?'border-color:var(--green);color:var(--green);background:rgba(34,197,94,.12)':''}" onclick="setAtt(${job.id},'offer')">Got Offer 🎉</button>
+        <button class="att-btn" style="${attended==='rejected'?'border-color:var(--red);color:var(--red);background:rgba(239,68,68,.12)':''}" onclick="setAtt(${job.id},'rejected')">Rejected</button>
+      </div>
+    </div>` : ''}
+  </div>` : '';
+
+  return `<div id="card-${job.id}" class="${cardClass}">
+  <div class="card-header" onclick="toggleExpand(${job.id})">
+    <div class="card-top">
+      <div class="company-avatar">${job.abbr}</div>
+      <div class="card-meta">
+        <div class="card-role">
+          <span>${job.role}</span>
+          ${job.verified ? '<span title="Verified">✅</span>' : '<span title="Unverified" style="color:var(--red)">⚠️</span>'}
+          ${hotBadge(job.hotScore)}
+          ${urgent ? '<span class="pill pill-red">⚡ URGENT</span>' : ''}
+        </div>
+        <div class="card-company">${job.company}</div>
+      </div>
+      <div class="match-pct">
+        <div class="match-num">${job.matchPercent}%</div>
+        <div class="match-lbl">MATCH</div>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="pill pill-dim">📍 ${job.location} · ${job.distance}km</span>
+      <span class="pill pill-dim">${job.category}</span>
+      ${job.fcfs ? '<span class="pill pill-orange">First Come First Served</span>' : ''}
+      ${!job.verified ? '<span class="pill pill-red">⚠ Unverified</span>' : ''}
+    </div>
+    <div class="card-dates">
+      <span class="date-item"><span class="date-icon">📅</span>${fmtRange(job.dates, job.lastDate)}</span>
+      <span class="date-item"><span class="date-icon">🕐</span>${job.time}</span>
+    </div>
+    ${expiring ? `<div class="expiring-warn">⚠️ Last chance — ends ${fmtDate(job.lastDate)}</div>` : ''}
+    <div class="card-stats">
+      ${crowdDots(job.seatsLeft, job.seats)}
+      <div class="hot-stats"><span>🔥 ${job.hotScore}</span><span>👥 ${job.goingCount} going</span></div>
+    </div>
+  </div>
+  ${expandedBody}
+</div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// CARD INTERACTIONS
+// ═══════════════════════════════════════════════════════════════════
+function toggleExpand(id) {
+  S.expandedId = S.expandedId === id ? null : id;
+  if (S.expandedId !== id) S.prepKitId = null;
+  rerenderCurrentTab();
+}
+function toggleDoc(key) {
+  if (S.checkedDocs.has(key)) S.checkedDocs.delete(key); else S.checkedDocs.add(key);
+  rerenderCurrentTab();
+}
+function doPrep(id) {
+  S.prepKitId = S.prepKitId === id ? null : id;
+  rerenderCurrentTab();
+}
+function setAtt(id, status) {
+  S.attendance[id] = S.attendance[id] === status ? null : status;
+  rerenderCurrentTab();
+}
+async function doSave(id) {
+  const r = await post(`/api/jobs/${id}/save`);
+  if (r.success) {
+    if (r.data.saved) S.savedIds.add(id); else S.savedIds.delete(id);
+    rerenderCurrentTab();
+    if (S.currentTab === 'profile') renderProfileTab();
+  }
+}
+async function doGoing(id) {
+  const r = await post(`/api/jobs/${id}/going`);
+  if (r.success) {
+    const job = S.jobs.find(j=>j.id===id);
+    if (r.data.going) { S.goingIds.add(id); if(job) job.goingCount++; }
+    else { S.goingIds.delete(id); if(job) job.goingCount--; }
+    rerenderCurrentTab();
+  }
+}
+function doShare(id) {
+  const job = S.jobs.find(j=>j.id===id);
+  if (!job) return;
+  const text = `🚶 Walk-in Drive!\n${job.role} @ ${job.company}\n📍 ${job.location}\n📅 ${fmtRange(job.dates,job.lastDate)}\n⏰ ${job.time}`;
+  if (navigator.share) navigator.share({title: job.role, text});
+  else { navigator.clipboard.writeText(text).then(()=>alert('Copied to clipboard!')); }
+}
+
+function rerenderCurrentTab() {
+  switch(S.currentTab) {
+    case 'alerts':  renderAlertsTab();  break;
+    case 'feed':    renderFeedTab();    break;
+    case 'profile': renderProfileTab(); break;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// ALERTS TAB
+// ═══════════════════════════════════════════════════════════════════
+function renderAlertsTab() {
+  const zone = S.zones.find(z=>z.id===S.activeZoneId) || S.zones[0];
+  if (!zone) { document.getElementById('tab-alerts').innerHTML='<div class="empty-state"><span class="empty-icon">📡</span><p>No zones configured</p></div>'; return; }
+  const jobs = S.jobs.filter(j=>j.zoneId===S.activeZoneId);
+  const zcolor = ZONE_COLORS[(S.activeZoneId-1)%ZONE_COLORS.length];
+
+  const chips = S.zones.map(z => {
+    const c = ZONE_COLORS[(z.id-1)%ZONE_COLORS.length];
+    const active = z.id === S.activeZoneId;
+    return `<button class="zone-chip ${active?'active':''}" onclick="setZone(${z.id})" style="${active?`border-color:${c};background:${c}22;color:${c}`:''}">`+
+      `<div class="zone-dot" style="background:${z.active?c:'var(--dim)'}"></div>`+
+      `${z.name} · ${z.radius}km${!z.active?' (paused)':''}</button>`;
+  }).join('')+`<button class="zone-chip" onclick="alert('Add zone feature: set location on real device')">➕ Add Zone</button>`;
+
+  const jobsHtml = jobs.length ? jobs.map(renderCard).join('') :
+    `<div class="empty-state"><span class="empty-icon">📡</span><p style="font-size:13px">No active walk-ins in ${zone.name}</p><p style="font-size:11px;margin-top:4px">You'll be notified when new ones post</p></div>`;
+
+  document.getElementById('tab-alerts').innerHTML = `
+    <div class="zone-chips">${chips}</div>
+    <div class="zone-info-card" style="border-color:${zcolor}44">
+      <div>
+        <div style="font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px">
+          📡 ${zone.name} — ${zone.radius}km geofence
+        </div>
+        <div style="font-size:10px;color:var(--dim);margin-top:3px">${jobs.length} active walk-in${jobs.length!==1?'s':''} · ${zone.description||''}</div>
+      </div>
+      <div class="zone-radar" style="border-color:${zcolor}33">
+        <div class="zone-radar-inner" style="border-color:${zcolor}55">
+          <div class="zone-radar-dot" style="background:${zcolor}"></div>
+        </div>
+      </div>
+    </div>
+    ${jobsHtml}`;
+}
+function setZone(id) { S.activeZoneId=id; renderAlertsTab(); }
+
+// ═══════════════════════════════════════════════════════════════════
+// FEED TAB
+// ═══════════════════════════════════════════════════════════════════
+function renderFeedTab() {
+  const expiredCount = 2; // From seed data
+  let jobs = [...S.jobs];
+  if (S.feedSearch) {
+    const q = S.feedSearch.toLowerCase();
+    jobs = jobs.filter(j=>j.role.toLowerCase().includes(q)||j.company.toLowerCase().includes(q)||j.location.toLowerCase().includes(q));
+  }
+  if (S.feedFilter==='trending') jobs=jobs.filter(j=>j.hotScore>400).sort((a,b)=>b.hotScore-a.hotScore);
+  else if (S.feedFilter==='today') jobs=jobs.filter(j=>j.dates&&j.dates.some(d=>['2026-05-27','2026-05-28'].includes(d)));
+  else if (S.feedFilter==='nearby') jobs=jobs.filter(j=>j.distance<=3).sort((a,b)=>a.distance-b.distance);
+  else if (S.feedFilter==='urgent') jobs=jobs.filter(j=>j.urgent||j.seatsLeft<=5);
+  else jobs.sort((a,b)=>a.distance-b.distance);
+
+  const filters = ['all','trending','today','nearby','urgent'].map(f =>
+    `<button class="filter-chip ${S.feedFilter===f?'active':''}" onclick="setFeedFilter('${f}')">${{all:'All',trending:'🔥 Trending',today:'Today',nearby:'< 3km',urgent:'⚡ Urgent'}[f]}</button>`
+  ).join('');
+
+  document.getElementById('tab-feed').innerHTML = `
+    <div class="search-bar"><span>🔍</span><input placeholder="Search role, company, location…" value="${S.feedSearch}" oninput="S.feedSearch=this.value;renderFeedTab()"/>${S.feedSearch?`<span onclick="S.feedSearch='';renderFeedTab()" style="cursor:pointer;color:var(--dim)">✕</span>`:''}</div>
+    <div class="filter-chips">${filters}</div>
+    <div class="purge-notice">🗑️ ${expiredCount} expired listings auto-removed — final interview date passed</div>
+    <div class="results-count">${jobs.length} active listing${jobs.length!==1?'s':''}</div>
+    ${jobs.length ? jobs.map(renderCard).join('') : '<div class="empty-state"><span class="empty-icon">🔍</span><p>No listings match your search</p></div>'}`;
+}
+function setFeedFilter(f) { S.feedFilter=f; renderFeedTab(); }
+
+// ═══════════════════════════════════════════════════════════════════
+// MAP TAB
+// ═══════════════════════════════════════════════════════════════════
+function renderMapTab() {
+  const cx=155, cy=155;
+  const zOffsets=[{x:0,y:0},{x:55,y:22},{x:-48,y:34},{x:-20,y:-50}];
+  const jobPositions=[{id:1,x:cx+8,y:cy-36},{id:2,x:cx+58,y:cy+10},{id:3,x:cx+24,y:cy-10},
+    {id:4,x:cx+70,y:cy-6},{id:5,x:cx-48,y:cy+36},{id:6,x:cx+62,y:cy+38},
+    {id:7,x:cx+18,y:cy+28},{id:8,x:cx+65,y:cy+20},{id:9,x:cx+12,y:cy-22},{id:10,x:cx-32,y:cy+46}];
+
+  const rings=[35,65,95,125].map((r,i)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#2a2e45" stroke-width="0.5" stroke-dasharray="3,3"/>`).join('');
+  const zCircles = S.zones.map((z,i)=>{
+    const r=z.radius*11; const off=zOffsets[i]||{x:0,y:0}; const col=ZONE_COLORS[i];
+    return `<circle cx="${cx+off.x}" cy="${cy+off.y}" r="${r}" fill="${col}12" stroke="${col}55" stroke-width="1.5"/>
+      <text x="${cx+off.x}" y="${cy+off.y-r-5}" text-anchor="middle" fill="${col}" font-size="9" font-weight="600">${z.name}</text>`;
+  }).join('');
+  const jobDots = jobPositions.map(jp=>{
+    const job=S.jobs.find(j=>j.id===jp.id); if(!job) return '';
+    const col=ZONE_COLORS[(job.zoneId-1)%ZONE_COLORS.length];
+    return `<circle cx="${jp.x}" cy="${jp.y}" r="11" fill="${col}15" stroke="${col}40" stroke-width="1"/>
+      <circle cx="${jp.x}" cy="${jp.y}" r="4" fill="${col}"/>
+      <text x="${jp.x}" y="${jp.y+17}" text-anchor="middle" fill="${col}" font-size="7" font-weight="500">${job.company.split(' ')[0]}</text>`;
+  }).join('');
+  const legend=S.zones.map((z,i)=>`<circle cx="12" cy="${255+i*16}" r="4" fill="${ZONE_COLORS[i]}"/>
+    <text x="20" y="${259+i*16}" fill="${ZONE_COLORS[i]}" font-size="9">${z.name} · ${z.radius}km · ${S.jobs.filter(j=>j.zoneId===z.id).length} jobs</text>`).join('');
+
+  const zoneRows=S.zones.map((z,i)=>`
+    <div class="map-zone-row" style="border-color:${ZONE_COLORS[i]}33">
+      <div class="map-zone-info">
+        <div class="map-zone-dot" style="background:${ZONE_COLORS[i]}"></div>
+        <div><div style="font-size:12px;font-weight:700">${z.name}</div>
+          <div style="font-size:10px;color:var(--dim)">${z.radius}km radius · ${S.jobs.filter(j=>j.zoneId===z.id).length} active walk-ins</div></div>
+      </div>
+      <span class="status-badge ${z.active?'status-active':'status-paused'}">${z.active?'Active':'Paused'}</span>
+    </div>`).join('');
+
+  document.getElementById('tab-map').innerHTML=`
+    <div class="map-svg-wrap">
+      <svg viewBox="0 0 310 310" style="display:block;width:100%">
+        <rect width="310" height="310" fill="#0d0f1a"/>
+        <line x1="${cx-130}" y1="${cy}" x2="${cx+130}" y2="${cy}" stroke="#2a2e45" stroke-width="0.5"/>
+        <line x1="${cx}" y1="${cy-130}" x2="${cx}" y2="${cy+130}" stroke="#2a2e45" stroke-width="0.5"/>
+        ${rings}${zCircles}${jobDots}
+        <circle cx="${cx}" cy="${cy}" r="8" fill="rgba(245,158,11,.2)" stroke="#f59e0b" stroke-width="1.5"/>
+        <circle cx="${cx}" cy="${cy}" r="3" fill="#f59e0b"/>
+        <text x="${cx+11}" y="${cy+3}" fill="#f59e0b" font-size="9" font-weight="700">You</text>
+        <text x="${cx+38}" y="${cy-2}" fill="#4a5580" font-size="7">2km</text>
+        <text x="${cx+68}" y="${cy-2}" fill="#4a5580" font-size="7">3km</text>
+        ${legend}
+      </svg>
+    </div>${zoneRows}`;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// PROFILE TAB
+// ═══════════════════════════════════════════════════════════════════
+function renderProfileTab() {
+  if (!S.user) return;
+  const initials=(S.user.name||'?').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  const skills=(S.user.skills||[]).map(s=>`<span class="skill-tag">${s}</span>`).join('')||'<span style="color:var(--dim);font-size:10px">No skills added yet</span>';
+  const savedJobs=S.jobs.filter(j=>S.savedIds.has(j.id));
+  const goingJobs=S.jobs.filter(j=>S.goingIds.has(j.id));
+  const prefs=[
+    ['New walk-ins in my zones',true],['Expiring today (last chance)',true],
+    ['High match jobs (> 75%)',true],['FCFS — seats running low',false],['Trending near me',false]
+  ];
+  const prefRows=prefs.map(([lbl,on])=>`
+    <div class="pref-row"><span class="pref-lbl">${lbl}</span>
+    <div class="toggle ${on?'on':'off'}"><div class="toggle-knob"></div></div></div>`).join('');
+
+  // Saved jobs section
+  const savedSection=savedJobs.length ? savedJobs.map(j=>
+    `<div style="background:var(--surface);border-radius:8px;padding:8px 10px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center">
+      <div><div style="font-size:12px;font-weight:700">${j.role}</div><div style="font-size:10px;color:var(--sec)">${j.company} · ${j.location}</div></div>
+      <button class="tbl-btn tbl-btn-delete" onclick="doSave(${j.id})" style="margin:0">Remove</button>
+    </div>`).join('') : '<div style="font-size:11px;color:var(--dim);padding:8px 0">No saved jobs yet</div>';
+
+  document.getElementById('tab-profile').innerHTML=`
+    <div class="profile-card">
+      <div class="profile-top">
+        <div class="avatar">${initials}</div>
+        <div><div class="profile-name">${S.user.name}</div><div class="profile-loc">📍 ${S.user.location||'Location not set'}</div></div>
+      </div>
+      <div class="skill-tags">${skills}</div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><span class="stat-icon">📡</span><div class="stat-num" style="color:var(--amber)">${S.zones.length}</div><div class="stat-lbl">Alert Zones</div></div>
+      <div class="stat-card"><span class="stat-icon">🔖</span><div class="stat-num" style="color:var(--teal)">${S.savedIds.size}</div><div class="stat-lbl">Saved Jobs</div></div>
+      <div class="stat-card"><span class="stat-icon">✅</span><div class="stat-num" style="color:var(--green)">${S.goingIds.size}</div><div class="stat-lbl">Going To</div></div>
+      <div class="stat-card"><span class="stat-icon">🔔</span><div class="stat-num" style="color:var(--purple)">7</div><div class="stat-lbl">Alerts Fired</div></div>
+    </div>
+    ${savedJobs.length?`<div class="profile-card"><div style="font-size:11px;font-weight:700;color:var(--dim);letter-spacing:.08em;margin-bottom:10px">SAVED JOBS</div>${savedSection}</div>`:''}
+    <div class="notif-prefs"><div class="prefs-title">NOTIFICATION PREFERENCES</div>${prefRows}</div>
+    <button class="logout-btn" onclick="doLogout()">Sign Out</button>`;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// ADMIN APP
+// ═══════════════════════════════════════════════════════════════════
+async function loadAdminApp() {
+  adminTab('dashboard');
+}
+
+function adminTab(tab) {
+  ['dashboard','jobs','users'].forEach(t => {
+    document.getElementById(`admin-${t}-panel`).classList.toggle('hidden', t!==tab);
+    document.getElementById(`an-${t}`).classList.toggle('active', t===tab);
+  });
+  if (tab==='dashboard') loadAdminDashboard();
+  else if (tab==='jobs') loadAdminJobs();
+  else if (tab==='users') loadAdminUsers();
+}
+
+async function loadAdminDashboard() {
+  const r = await get('/api/admin/stats');
+  if (!r.success) return;
+  const s = r.data;
+  document.getElementById('admin-dashboard-panel').innerHTML=`
+    <div class="admin-page-title">Dashboard</div>
+    <div class="admin-page-sub">Overview of all walk-in listings and users</div>
+    <div class="stats-row">
+      <div class="stat-box"><span class="stat-box-icon">💼</span><div class="stat-box-num" style="color:var(--amber)">${s.activeJobs}</div><div class="stat-box-lbl">Active Listings</div></div>
+      <div class="stat-box"><span class="stat-box-icon">🗑️</span><div class="stat-box-num" style="color:var(--red)">${s.expiredJobs}</div><div class="stat-box-lbl">Auto-Purged</div></div>
+      <div class="stat-box"><span class="stat-box-icon">👥</span><div class="stat-box-num" style="color:var(--teal)">${s.totalUsers}</div><div class="stat-box-lbl">Registered Users</div></div>
+      <div class="stat-box"><span class="stat-box-icon">📡</span><div class="stat-box-num" style="color:var(--green)">${s.activeZones}</div><div class="stat-box-lbl">Active Zones</div></div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box"><span class="stat-box-icon">✅</span><div class="stat-box-num" style="color:var(--purple)">${s.totalGoing}</div><div class="stat-box-lbl">Total RSVPs</div></div>
+      <div class="stat-box"><span class="stat-box-icon">🔖</span><div class="stat-box-num">${s.totalSaved}</div><div class="stat-box-lbl">Total Saved</div></div>
+      <div class="stat-box"><span class="stat-box-icon">📊</span><div class="stat-box-num">${s.totalJobs}</div><div class="stat-box-lbl">Total Listings</div></div>
+      <div class="stat-box"><span class="stat-box-icon">🗺️</span><div class="stat-box-num">${s.totalZones}</div><div class="stat-box-lbl">Total Zones</div></div>
+    </div>
+    <div style="background:#1f2433;border-radius:12px;padding:20px;border:1px solid #2c3148;margin-top:4px">
+      <div style="font-size:14px;font-weight:700;color:#e8ecf5;margin-bottom:4px">📌 Data Sources — Where to get real walk-in data</div>
+      <div style="font-size:11px;color:#50577a;margin-bottom:14px">Connect these sources to auto-populate your listings</div>
+      ${['Naukri.com — Walk-in section (Kochi filter)','Indeed India — Walk-in interview jobs',
+         'TimesJobs — Walk-in drives','Freshersworld — Campus & fresher walk-ins',
+         'Shine.com — Job fair listings','LinkedIn — Jobs with Walk-in tag',
+         'Facebook Groups — Kerala Job Alerts','Telegram Channels — Kochi Jobs Official'].map((src,i)=>`
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1a1e2c">
+          <span style="font-size:12px;color:#8892b0">${src}</span>
+          <span style="font-size:10px;padding:2px 8px;border-radius:10px;background:rgba(34,197,94,.1);color:var(--green);font-weight:700">${i<4?'Connected':'Configure'}</span>
+        </div>`).join('')}
+    </div>`;
+}
+
+let adminJobs = [];
+async function loadAdminJobs() {
+  const r = await get('/api/admin/jobs');
+  if (!r.success) return;
+  adminJobs = r.data;
+  renderJobsTable();
+}
+function renderJobsTable() {
+  const rows = adminJobs.map(j=>`<tr>
+    <td class="td-role">${j.role}<br><span style="font-size:10px;font-weight:400;color:var(--dim)">${j.company}</span></td>
+    <td>${j.location}</td>
+    <td>${j.lastDate}</td>
+    <td><span style="color:${j.expired?'var(--red)':j.verified?'var(--green)':'var(--amber)'}">${j.expired?'❌ Expired':j.verified?'✅ Verified':'⚠️ Unverified'}</span></td>
+    <td>${j.seatsLeft}/${j.seats}</td>
+    <td>
+      <button class="tbl-btn tbl-btn-edit" onclick="openEditJob(${j.id})">✏️ Edit</button>
+      <button class="tbl-btn tbl-btn-verify" onclick="doVerify(${j.id})">${j.verified?'Unverify':'Verify'}</button>
+      <button class="tbl-btn tbl-btn-expire" onclick="doExpire(${j.id})">${j.expired?'Restore':'Expire'}</button>
+      <button class="tbl-btn tbl-btn-delete" onclick="doDelete(${j.id})">🗑️</button>
+    </td>
+  </tr>`).join('');
+  document.getElementById('admin-jobs-panel').innerHTML=`
+    <div class="admin-page-title">Job Listings</div>
+    <div class="admin-page-sub">Manage all walk-in interview listings</div>
+    <div class="admin-table-wrap">
+      <div class="admin-table-header">
+        <span class="admin-table-title">All Listings (${adminJobs.length})</span>
+        <button class="btn-add" onclick="openAddJob()">+ Add New Walk-in</button>
+      </div>
+      <table><thead><tr><th>ROLE / COMPANY</th><th>LOCATION</th><th>LAST DATE</th><th>STATUS</th><th>SEATS</th><th>ACTIONS</th></tr></thead>
+      <tbody>${rows}</tbody></table>
+    </div>`;
+}
+async function doVerify(id) { await post(`/api/admin/jobs/${id}/verify`); loadAdminJobs(); }
+async function doExpire(id)  { await post(`/api/admin/jobs/${id}/expire`); loadAdminJobs(); }
+async function doDelete(id)  { if(confirm('Delete this listing?')){ await del(`/api/admin/jobs/${id}`); loadAdminJobs(); } }
+
+async function loadAdminUsers() {
+  const r = await get('/api/admin/users');
+  if (!r.success) return;
+  const rows=r.data.map(u=>`<tr>
+    <td class="td-role">${u.name}</td>
+    <td>${u.email}</td>
+    <td><span style="color:${u.role==='ADMIN'?'var(--amber)':'var(--teal)'}">${u.role}</span></td>
+    <td>${u.location||'—'}</td>
+    <td>${(u.skills||[]).join(', ')||'—'}</td>
+    <td>${u.joinedDate}</td>
+  </tr>`).join('');
+  document.getElementById('admin-users-panel').innerHTML=`
+    <div class="admin-page-title">Users</div>
+    <div class="admin-page-sub">All registered users on the platform</div>
+    <div class="admin-table-wrap">
+      <div class="admin-table-header"><span class="admin-table-title">All Users (${r.data.length})</span></div>
+      <table><thead><tr><th>NAME</th><th>EMAIL</th><th>ROLE</th><th>LOCATION</th><th>SKILLS</th><th>JOINED</th></tr></thead>
+      <tbody>${rows}</tbody></table>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// JOB FORM MODAL
+// ═══════════════════════════════════════════════════════════════════
+function openAddJob() {
+  document.getElementById('modal-title').textContent='Add New Walk-in';
+  document.getElementById('modal-job-id').value='';
+  ['mf-company','mf-role','mf-location','mf-salary','mf-time','mf-desc','mf-tip'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('mf-seats').value=''; document.getElementById('mf-seatsleft').value='';
+  document.getElementById('mf-lastdate').value=''; document.getElementById('mf-docs').value='';
+  document.getElementById('mf-dress').value='Formal'; document.getElementById('mf-abbr').value='';
+  document.getElementById('job-modal').classList.remove('hidden');
+}
+function openEditJob(id) {
+  const j=adminJobs.find(x=>x.id===id); if(!j) return;
+  document.getElementById('modal-title').textContent='Edit Walk-in';
+  document.getElementById('modal-job-id').value=id;
+  document.getElementById('mf-company').value=j.company||'';
+  document.getElementById('mf-role').value=j.role||'';
+  document.getElementById('mf-location').value=j.location||'';
+  document.getElementById('mf-salary').value=j.salary||'';
+  document.getElementById('mf-time').value=j.time||'';
+  document.getElementById('mf-lastdate').value=j.lastDate||'';
+  document.getElementById('mf-seats').value=j.seats||'';
+  document.getElementById('mf-seatsleft').value=j.seatsLeft||'';
+  document.getElementById('mf-dress').value=j.dresscode||'Formal';
+  document.getElementById('mf-abbr').value=j.abbr||'';
+  document.getElementById('mf-desc').value=j.description||'';
+  document.getElementById('mf-docs').value=(j.docs||[]).join('\n');
+  document.getElementById('mf-tip').value=j.interviewTip||'';
+  document.getElementById('job-modal').classList.remove('hidden');
+}
+function closeModal() { document.getElementById('job-modal').classList.add('hidden'); }
+async function saveJob() {
+  const existingId = document.getElementById('modal-job-id').value;
+  const docs = document.getElementById('mf-docs').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const dates = [document.getElementById('mf-lastdate').value].filter(Boolean);
+  const job = {
+    company: document.getElementById('mf-company').value,
+    role: document.getElementById('mf-role').value,
+    location: document.getElementById('mf-location').value,
+    salary: document.getElementById('mf-salary').value,
+    type: document.getElementById('mf-type').value,
+    lastDate: document.getElementById('mf-lastdate').value,
+    dates: dates,
+    time: document.getElementById('mf-time').value,
+    category: document.getElementById('mf-category').value,
+    seats: parseInt(document.getElementById('mf-seats').value)||0,
+    seatsLeft: parseInt(document.getElementById('mf-seatsleft').value)||0,
+    dresscode: document.getElementById('mf-dress').value,
+    abbr: document.getElementById('mf-abbr').value.toUpperCase().slice(0,2),
+    description: document.getElementById('mf-desc').value,
+    docs: docs,
+    interviewTip: document.getElementById('mf-tip').value,
+    verified: false, expired: false, hotScore: 0, goingCount: 0, matchPercent: 60,
+    companyRating: 4.0, salaryBenchmark: 'on-par', zoneId: 1, distance: 1.0,
+  };
+  if (!job.company || !job.role) return alert('Company and Role are required.');
+  let r;
+  if (existingId) r = await put(`/api/admin/jobs/${existingId}`, job);
+  else r = await post('/api/admin/jobs', job);
+  if (r.success) { closeModal(); loadAdminJobs(); }
+  else alert(r.message||'Error saving job');
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// STARTUP — Check existing session
+// ═══════════════════════════════════════════════════════════════════
+(async function init() {
+  const r = await get('/api/auth/me').catch(()=>null);
+  if (r && r.success && r.data) {
+    S.user = r.data;
+    if (S.user.role === 'ADMIN') { await loadAdminApp(); showView('v-admin-app'); }
+    else { await loadUserApp(); showView('v-user-app'); }
+  } else {
+    showView('v-landing');
+  }
+})();
+</script>
+</body>
+</html>
